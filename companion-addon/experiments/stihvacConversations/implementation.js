@@ -44,49 +44,69 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
         "chrome://messenger/content/messenger.xhtml",
         "chrome://conversations/content/stubs/stubWrapper.xhtml",
       ],
-      onLoadWindow: (win) => {
-        this.watchWindow(win);
-        win.addEventListener("load", () => this.watchWindow(win), { once: true });
-      },
+      onLoadWindow: (win) => this.watchWindow(win),
     });
     this.windowListenerRegistered = true;
   }
 
   watchWindow(win) {
+    if (!win || win.closed || win._stihvacConversationWindowObserver) {
+      return;
+    }
+
     const attach = (browser) => {
-      if (!browser || browser._stihvacNewestFirstListener) {
+      if (!browser || browser._stihvacNewestFirstState) {
         return;
       }
+
+      const state = { contentDocument: null, contentObserver: null };
+      browser._stihvacNewestFirstState = state;
 
       const apply = () => {
         try {
           const doc = browser.contentDocument;
-          if (!doc || !doc.documentURI.includes("stub.html")) {
+          if (!doc || !doc.documentElement) {
             return;
           }
 
-          doc.getElementById("stihvac-newest-first-style")?.remove();
+          if (state.contentDocument !== doc) {
+            state.contentObserver?.disconnect();
+            state.contentDocument = doc;
+            state.contentObserver = new MutationObserver(apply);
+            state.contentObserver.observe(doc.documentElement, {
+              childList: true,
+              subtree: true,
+            });
+          }
+
+          if (!doc.documentURI.includes("stub.html")) {
+            return;
+          }
+
+          let style = doc.getElementById("stihvac-newest-first-style");
           if (!this.enabled) {
+            style?.remove();
             return;
           }
 
-          const list = doc.getElementById("messageList");
-          if (!list) {
-            return;
+          if (!style) {
+            style = doc.createElement("style");
+            style.id = "stihvac-newest-first-style";
+            (doc.head || doc.documentElement).appendChild(style);
           }
 
-          const style = doc.createElement("style");
-          style.id = "stihvac-newest-first-style";
-          style.textContent =
-            "#messageList > ul#messageList { display: flex !important; flex-direction: column-reverse !important; }";
-          (doc.head || doc.documentElement).appendChild(style);
+          // The outer #messageList is a DIV; React renders the actual UL inside it.
+          // Keep a fallback for builds where the UL itself is the message-list root.
+          style.textContent = [
+            "#messageList > ul { display: flex !important; flex-direction: column-reverse !important; }",
+            "ul#messageList { display: flex !important; flex-direction: column-reverse !important; }",
+          ].join("\\n");
         } catch (error) {
           console.warn("STIHVAC Conversations Enhancer:", error);
         }
       };
 
       browser.addEventListener("load", apply, true);
-      browser._stihvacNewestFirstListener = apply;
       apply();
     };
 
@@ -101,8 +121,14 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
       }
     };
 
+    // Conversations may create its browser after the main window has loaded.
+    const observer = new MutationObserver(findAndAttach);
+    observer.observe(win.document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+    win._stihvacConversationWindowObserver = observer;
     findAndAttach();
-    win.addEventListener("DOMContentLoaded", findAndAttach, { once: true });
   }
 
   updateAllWindows() {
