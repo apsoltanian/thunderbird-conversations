@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light dark;
+  font: 15px system-ui, sans-serif;
+}
+body { margin: 0; padding: 28px; }
+main { max-width: 620px; }
+h1 { font-size: 1.35rem; margin: 0 0 24px; }
+.setting { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.setting input { width: 18px; height: 18px; }
+.hint { margin: 14px 0 0 28px; line-height: 1.55; opacity: .8; }
+#status { min-height: 1.4em; margin-left: 28px; color: #16803c; }
