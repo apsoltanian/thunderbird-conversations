@@ -1,0 +1,38 @@
+name: Build STIHVAC Conversations Enhancer
+
+on:
+  push:
+    branches:
+      - stihvac-companion-addon
+    paths:
+      - "companion-addon/**"
+      - ".github/workflows/build-companion-addon.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and package XPI
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("companion-addon")
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          assert manifest["manifest_version"] == 2
+          for entry in ("background.js", "options/options.html",
+                        "experiments/stihvacConversations/schema.json",
+                        "experiments/stihvacConversations/implementation.js"):
+              assert (root / entry).is_file(), f"Missing {entry}"
+          json.loads((root / "experiments/stihvacConversations/schema.json").read_text(encoding="utf-8"))
+          print(f"Validated {manifest['name']} {manifest['version']}")
+          PY
+          cd companion-addon
+          zip -r ../stihvac-conversations-enhancer.xpi . -x "*.gitignore"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stihvac-conversations-enhancer-xpi
+          path: stihvac-conversations-enhancer.xpi
+          if-no-files-found: error
