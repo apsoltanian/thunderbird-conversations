@@ -32,13 +32,20 @@ function _MessageList({ dispatch, messages, summary }) {
     ref.focus();
   }
 
+  const newestFirst = !!summary.prefs.newestMessageFirst;
+  const displayMessages = newestFirst
+    ? [...(messages.msgData || [])].reverse()
+    : messages.msgData || [];
+
   return React.createElement(
     "ul",
     { id: "messageList" },
-    !!messages.msgData &&
-      messages.msgData.map((message, index) =>
-        React.createElement(Message, {
-          key: index,
+    displayMessages.map((message, displayIndex) => {
+      const index = newestFirst
+        ? displayMessages.length - 1 - displayIndex
+        : displayIndex;
+      return React.createElement(Message, {
+          key: message.id,
           autoMarkAsRead: summary.autoMarkAsRead,
           browserBackgroundColor: summary.browserBackgroundColor,
           browserForegroundColor: summary.browserForegroundColor,
@@ -57,15 +64,15 @@ function _MessageList({ dispatch, messages, summary }) {
           thunderbirdVersion: summary.thunderbirdVersion,
           prefs: summary.prefs,
           advanceMessage: (step = 1) => {
-            advanceMessage(index, step);
+            advanceMessage(index, newestFirst ? -step : step);
           },
           setRef: (ref) => {
             setRef(index, ref);
           },
           tabId: summary.tabId,
           winId: summary.windowId,
-        })
-      )
+        });
+    })
   );
 }
 
