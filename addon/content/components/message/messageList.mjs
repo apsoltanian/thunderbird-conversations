@@ -45,33 +45,33 @@ function _MessageList({ dispatch, messages, summary }) {
         ? displayMessages.length - 1 - displayIndex
         : displayIndex;
       return React.createElement(Message, {
-          key: message.id,
-          autoMarkAsRead: summary.autoMarkAsRead,
-          browserBackgroundColor: summary.browserBackgroundColor,
-          browserForegroundColor: summary.browserForegroundColor,
-          darkReaderEnabled: summary.darkReaderEnabled,
-          defaultFontSize: summary.defaultFontSize,
-          dispatch,
-          displayingMultipleMsgs: !!messages.length,
-          hideQuickReply: summary.prefs.hideQuickReply,
-          iframesLoading: summary.iframesLoading,
-          index,
-          isInTab: summary.isInTab,
-          isLastMessage: index == messages.msgData.length - 1,
-          isStandalone: summary.isStandalone,
-          message,
-          tenPxFactor: summary.tenPxFactor,
-          thunderbirdVersion: summary.thunderbirdVersion,
-          prefs: summary.prefs,
-          advanceMessage: (step = 1) => {
-            advanceMessage(index, newestFirst ? -step : step);
-          },
-          setRef: (ref) => {
-            setRef(index, ref);
-          },
-          tabId: summary.tabId,
-          winId: summary.windowId,
-        });
+        key: message.id,
+        autoMarkAsRead: summary.autoMarkAsRead,
+        browserBackgroundColor: summary.browserBackgroundColor,
+        browserForegroundColor: summary.browserForegroundColor,
+        darkReaderEnabled: summary.darkReaderEnabled,
+        defaultFontSize: summary.defaultFontSize,
+        dispatch,
+        displayingMultipleMsgs: !!messages.length,
+        hideQuickReply: summary.prefs.hideQuickReply,
+        iframesLoading: summary.iframesLoading,
+        index,
+        isInTab: summary.isInTab,
+        isLastMessage: index == messages.msgData.length - 1,
+        isStandalone: summary.isStandalone,
+        message,
+        tenPxFactor: summary.tenPxFactor,
+        thunderbirdVersion: summary.thunderbirdVersion,
+        prefs: summary.prefs,
+        advanceMessage: (step = 1) => {
+          advanceMessage(index, newestFirst ? -step : step);
+        },
+        setRef: (ref) => {
+          setRef(index, ref);
+        },
+        tabId: summary.tabId,
+        winId: summary.windowId,
+      });
     })
   );
 }
