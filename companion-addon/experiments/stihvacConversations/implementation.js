@@ -1,4 +1,4 @@
-var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
+ChromeUtils.defineESModuleGetters(this, {\n  ExtensionSupport: "resource:///modules/ExtensionSupport.sys.mjs",\n});\n\nvar stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
   onStartup() {
     this.enabled = false;
     this.windowListenerRegistered = false;
@@ -38,7 +38,7 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
     ExtensionSupport.registerWindowListener(this.extensionId, {
       chromeURLs: [
         "chrome://messenger/content/messenger.xhtml",
-        "chrome://conversations/content/stubWrapper.xhtml"
+        "chrome://conversations/content/stubs/stubWrapper.xhtml"
       ],
       onLoadWindow: (win) => this.watchWindow(win)
     });
