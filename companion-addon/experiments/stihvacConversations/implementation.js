@@ -42,9 +42,12 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
     ExtensionSupport.registerWindowListener(this.extensionId, {
       chromeURLs: [
         "chrome://messenger/content/messenger.xhtml",
-        "chrome://conversations/content/stubWrapper.xhtml",
+        "chrome://conversations/content/stubs/stubWrapper.xhtml",
       ],
-      onLoadWindow: (win) => this.watchWindow(win),
+      onLoadWindow: (win) => {
+        this.watchWindow(win);
+        win.addEventListener("load", () => this.watchWindow(win), { once: true });
+      },
     });
     this.windowListenerRegistered = true;
   }
@@ -67,10 +70,15 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
             return;
           }
 
+          const list = doc.getElementById("messageList");
+          if (!list) {
+            return;
+          }
+
           const style = doc.createElement("style");
           style.id = "stihvac-newest-first-style";
           style.textContent =
-            "ul#messageList { display:flex !important; flex-direction:column-reverse !important; }";
+            "#messageList { display: flex !important; flex-direction: column-reverse !important; }";
           (doc.head || doc.documentElement).appendChild(style);
         } catch (error) {
           console.warn("STIHVAC Conversations Enhancer:", error);
@@ -83,9 +91,13 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
     };
 
     const findAndAttach = () => {
-      const browser = win.document.getElementById("multiMessageBrowser");
-      if (browser) {
-        attach(browser);
+      try {
+        const browser = win.document?.getElementById("multiMessageBrowser");
+        if (browser) {
+          attach(browser);
+        }
+      } catch (error) {
+        console.warn("STIHVAC Conversations Enhancer:", error);
       }
     };
 
@@ -96,21 +108,7 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
   updateAllWindows() {
     this.ensureListener();
     for (const win of Services.wm.getEnumerator(null)) {
-      try {
-        const browser = win.document?.getElementById("multiMessageBrowser");
-        if (!browser) {
-          continue;
-        }
-
-        const apply = browser._stihvacNewestFirstListener;
-        if (apply) {
-          apply();
-        } else {
-          this.watchWindow(win);
-        }
-      } catch (error) {
-        console.warn("STIHVAC Conversations Enhancer:", error);
-      }
+      this.watchWindow(win);
     }
   }
 };
