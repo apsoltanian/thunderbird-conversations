@@ -78,7 +78,7 @@ var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
           const style = doc.createElement("style");
           style.id = "stihvac-newest-first-style";
           style.textContent =
-            "#messageList { display: flex !important; flex-direction: column-reverse !important; }";
+            "#messageList > ul#messageList { display: flex !important; flex-direction: column-reverse !important; }";
           (doc.head || doc.documentElement).appendChild(style);
         } catch (error) {
           console.warn("STIHVAC Conversations Enhancer:", error);
