@@ -1,0 +1,15 @@
+[
+  {
+    "namespace": "stihvacConversations",
+    "functions": [
+      {
+        "name": "setNewestFirst",
+        "type": "function",
+        "description": "Set whether Conversations displays the newest message first.",
+        "parameters": [
+          { "name": "enabled", "type": "boolean" }
+        ]
+      }
+    ]
+  }
+]
