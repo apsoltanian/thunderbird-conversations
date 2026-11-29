@@ -1,4 +1,8 @@
-ChromeUtils.defineESModuleGetters(this, {\n  ExtensionSupport: "resource:///modules/ExtensionSupport.sys.mjs",\n});\n\nvar stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
+ChromeUtils.defineESModuleGetters(this, {
+  ExtensionSupport: "resource:///modules/ExtensionSupport.sys.mjs",
+});
+
+var stihvacConversations = class extends ExtensionCommon.ExtensionAPI {
   onStartup() {
     this.enabled = false;
     this.windowListenerRegistered = false;
@@ -38,9 +42,9 @@ ChromeUtils.defineESModuleGetters(this, {\n  ExtensionSupport: "resource:///modu
     ExtensionSupport.registerWindowListener(this.extensionId, {
       chromeURLs: [
         "chrome://messenger/content/messenger.xhtml",
-        "chrome://conversations/content/stubs/stubWrapper.xhtml"
+        "chrome://conversations/content/stubWrapper.xhtml",
       ],
-      onLoadWindow: (win) => this.watchWindow(win)
+      onLoadWindow: (win) => this.watchWindow(win),
     });
     this.windowListenerRegistered = true;
   }
@@ -50,27 +54,23 @@ ChromeUtils.defineESModuleGetters(this, {\n  ExtensionSupport: "resource:///modu
       if (!browser || browser._stihvacNewestFirstListener) {
         return;
       }
+
       const apply = () => {
         try {
           const doc = browser.contentDocument;
           if (!doc || !doc.documentURI.includes("stub.html")) {
             return;
           }
-          const oldStyle = doc.getElementById("stihvac-newest-first-style");
-          if (oldStyle) {
-            oldStyle.remove();
-          }
+
+          doc.getElementById("stihvac-newest-first-style")?.remove();
           if (!this.enabled) {
             return;
           }
+
           const style = doc.createElement("style");
           style.id = "stihvac-newest-first-style";
-          style.textContent = [
-            "ul#messageList {",
-            "  display: flex !important;",
-            "  flex-direction: column-reverse !important;",
-            "}"
-          ].join("\n");
+          style.textContent =
+            "ul#messageList { display:flex !important; flex-direction:column-reverse !important; }";
           (doc.head || doc.documentElement).appendChild(style);
         } catch (error) {
           console.warn("STIHVAC Conversations Enhancer:", error);
@@ -101,6 +101,7 @@ ChromeUtils.defineESModuleGetters(this, {\n  ExtensionSupport: "resource:///modu
         if (!browser) {
           continue;
         }
+
         const apply = browser._stihvacNewestFirstListener;
         if (apply) {
           apply();
