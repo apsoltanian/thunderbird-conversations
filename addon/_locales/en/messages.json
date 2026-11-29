@@ -134,6 +134,14 @@
     "description": "Options - description for enabling the hidden compose in a tab option."
   },
 
+  "options.newest_message_first_title": {
+    "message": "Show newest message first",
+    "description": "Title for the option to show the newest message at the top of a conversation."
+  },
+  "options.newest_message_first_desc": {
+    "message": "Display the most recent message at the top of each conversation, with older messages below it.",
+    "description": "Description for the newest message first option."
+  },
   "options.debugging_title": {
     "message": "Debugging",
     "description": "Options - title for debugging setting."
