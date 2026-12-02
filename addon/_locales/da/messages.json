@@ -1,6 +1,6 @@
 {
   "extensionName": {
-    "message": "Conversations For Thunderbird",
+    "message": "STIHVAC Conversations for Thunderbird",
     "description": "Name of the extension."
   },
   "extensionDescription": {
@@ -271,7 +271,10 @@
     "message": "Indlæs altid eksternt indhold fra $fromEmail$",
     "description": "Button title to always show remote content.",
     "placeholders": {
-      "fromEmail": { "content": "$1", "example": "me@example.com" }
+      "fromEmail": {
+        "content": "$1",
+        "example": "me@example.com"
+      }
     }
   },
   "action.editDraft": {
@@ -321,7 +324,12 @@
   "tags.inFolder": {
     "message": "I $folderName$",
     "description": "Folder indication for the jump to folder tag.",
-    "placeholders": { "folderName": { "content": "$1", "example": "Sent" } }
+    "placeholders": {
+      "folderName": {
+        "content": "$1",
+        "example": "Sent"
+      }
+    }
   },
   "attachments.downloadAll.tooltip": {
     "message": "gem alle",
@@ -357,7 +365,6 @@
       }
     }
   },
-
   "messageBody.hideQuotedText": {
     "message": "skjul citeret tekst",
     "description": "String displayed in a message body to collapse the quoted text."
@@ -375,11 +382,11 @@
     "description": "String displayed in a message body to expand the signature."
   },
   "header.commaSeparator": {
-    "message": ",\u0020",
+    "message": ", ",
     "description": "This is used in messages, for the recipients, and the 'between' column as well. In English, space after the comma."
   },
   "header.andSeparator": {
-    "message": "\u0020og\u0020",
+    "message": " og ",
     "description": "This is used in messages, for the recipients, and the 'between' column as well. In English, space after and before « and »."
   },
   "attachments.context.detach": {
@@ -400,7 +407,6 @@
       }
     }
   },
-
   "attachments.numAttachments_one": {
     "message": "en vedhæftet fil",
     "description": "The description used for how many attachments there are (pluralization category: one)",
@@ -411,7 +417,6 @@
       }
     }
   },
-
   "attachments.numAttachments_two": {
     "message": "$num$ vedhæftede filer",
     "description": "The description used for how many attachments there are (pluralization category: one)",
@@ -422,7 +427,6 @@
       }
     }
   },
-
   "attachments.numAttachments_few": {
     "message": "$num$ vedhæftede filer",
     "description": "The description used for how many attachments there are (pluralization category: one)",
@@ -433,7 +437,6 @@
       }
     }
   },
-
   "attachments.numAttachments_many": {
     "message": "$num$ vedhæftede filer",
     "description": "The description used for how many attachments there are (pluralization category: one)",
@@ -444,7 +447,6 @@
       }
     }
   },
-
   "attachments.numAttachments_other": {
     "message": "$num$ vedhæftede filer",
     "description": "The description used for how many attachments there are (pluralization category: other)",
@@ -487,7 +489,10 @@
     "message": "Meddelelser der omfatter $contactName$",
     "description": "This is used when we click on the \"recent conversations\" button in a contact tooltip. This is the title of the tab that opens.",
     "placeholders": {
-      "contactName": { "content": "$1", "example": "John Smith" }
+      "contactName": {
+        "content": "$1",
+        "example": "John Smith"
+      }
     }
   },
   "compose.confirmDiscard": {
@@ -521,7 +526,12 @@
   "compose.messageSendingSuccess": {
     "message": "Meddelelsen $msgId$ blev afsendt",
     "description": "Information text for email sent success.",
-    "placeholders": { "msgId": { "content": "$1", "example": "1234" } }
+    "placeholders": {
+      "msgId": {
+        "content": "$1",
+        "example": "1234"
+      }
+    }
   },
   "compose.couldntSendTheMessage": {
     "message": "Kunne ikke afsende meddelelsen.",
