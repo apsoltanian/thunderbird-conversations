@@ -1,0 +1,50 @@
+name: Build STIHVAC Conversations Enhancer
+
+on:
+  push:
+    branches:
+      - stihvac-companion-addon
+    paths:
+      - "companion-addon/**"
+      - ".github/workflows/build-companion-xpi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          ref: stihvac-companion-addon
+
+      - name: Validate manifest and package
+        run: |
+          python - <<'PY'
+          import json, pathlib, zipfile
+          root = pathlib.Path("companion-addon")
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert manifest["applications"]["gecko"]["id"] == "stihvac-conversations-enhancer@corp.stihvac.com"
+          assert manifest["version"] == "0.1.1"
+          for path in root.rglob("*"):
+              if path.is_file():
+                  assert path.stat().st_size > 0, f"Empty file: {path}"
+          with zipfile.ZipFile("STIHVAC-Conversations-Enhancer-0.1.1.xpi", "w", zipfile.ZIP_DEFLATED) as z:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file() and ".git" not in path.parts and path.name != ".DS_Store":
+                      z.write(path, path.relative_to(root).as_posix())
+          with zipfile.ZipFile("STIHVAC-Conversations-Enhancer-0.1.1.xpi") as z:
+              assert "manifest.json" in z.namelist()
+              assert not any(name.startswith("companion-addon/") for name in z.namelist())
+          PY
+
+      - name: Upload XPI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stihvac-conversations-enhancer-0.1.1
+          path: STIHVAC-Conversations-Enhancer-0.1.1.xpi
+          if-no-files-found: error
+          retention-days: 14
