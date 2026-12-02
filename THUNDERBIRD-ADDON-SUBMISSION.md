@@ -29,6 +29,7 @@ The manifest uses `browser_specific_settings.gecko` for the add-on ID and Thunde
 - Expected output: `conversations.xpi`
 
 The GitHub Actions workflow runs the same checks and build, and publishes:
+
 - `conversations-newest-first-xpi`: the production XPI
 - `conversations-source-code`: a ZIP archive of the tracked human-readable source
 
@@ -39,6 +40,7 @@ When asked for source code during submission, provide the source archive and the
 Please route this version for manual Thunderbird review. It contains the existing Conversations Experiment APIs and requests the corresponding full Thunderbird access because the APIs interact with Thunderbird internals.
 
 The change in this fork adds the configurable newest-message-first behavior. Please verify that:
+
 1. The add-on installs and starts on the declared Thunderbird versions.
 2. Existing Conversations functionality remains operational.
 3. The newest-message-first setting is available to the user and its selected behavior is respected.
