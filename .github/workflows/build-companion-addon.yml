@@ -9,6 +9,9 @@ on:
       - ".github/workflows/build-companion-addon.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -22,7 +25,9 @@ jobs:
           root = Path("companion-addon")
           manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
           assert manifest["manifest_version"] == 2
-          for entry in ("background.js", "options/options.html",
+          assert manifest["version"] == "0.1.2"
+          assert manifest["applications"]["gecko"]["id"] == "stihvac-conversations-enhancer@corp.stihvac.com"
+          for entry in ("background.js", "options/options.html", "options/options.js",
                         "experiments/stihvacConversations/schema.json",
                         "experiments/stihvacConversations/implementation.js"):
               assert (root / entry).is_file(), f"Missing {entry}"
@@ -30,9 +35,11 @@ jobs:
           print(f"Validated {manifest['name']} {manifest['version']}")
           PY
           cd companion-addon
-          zip -r ../stihvac-conversations-enhancer.xpi . -x "*.gitignore"
+          zip -r ../stihvac-conversations-enhancer-0.1.2.xpi . -x "*.gitignore" "*.DS_Store"
+          unzip -l ../stihvac-conversations-enhancer-0.1.2.xpi
       - uses: actions/upload-artifact@v4
         with:
-          name: stihvac-conversations-enhancer-xpi
-          path: stihvac-conversations-enhancer.xpi
+          name: stihvac-conversations-enhancer-0.1.2
+          path: stihvac-conversations-enhancer-0.1.2.xpi
           if-no-files-found: error
+          retention-days: 14
