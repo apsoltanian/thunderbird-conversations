@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "STIHVAC Conversations Enhancer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Adds an optional newest-message-first visual order to Thunderbird Conversations.",
   "applications": {
     "gecko": {
