@@ -72,10 +72,10 @@ let background = new Background();
 background.init().catch(console.error);
 
 browser.runtime.onInstalled.addListener((details) => {
-  if (details.reason == "install") {
-    browser.tabs.create({
-      url: "../assistant/assistant.html",
-    });
+  if (details.reason === "install") {
+    // Open the built-in settings page on first install. The setup assistant
+    // remains available from the settings page.
+    browser.runtime.openOptionsPage().catch(console.error);
   }
 });
 
