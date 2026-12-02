@@ -33,7 +33,7 @@ jobs:
           cache: npm
 
       - name: Refresh dependency lockfile
-        run: npm install --package-lock-only --ignore-scripts --force
+        run: npm audit fix --package-lock-only --ignore-scripts
 
       - name: Install dependencies
         run: npm ci --force
