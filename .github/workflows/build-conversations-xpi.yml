@@ -35,6 +35,23 @@ jobs:
       - name: Install dependencies
         run: npm ci --force
 
+      - name: Report dependency audit findings
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const audit = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+            for (const [name, item] of Object.entries(audit.vulnerabilities || {})) {
+              console.log(JSON.stringify({
+                name,
+                severity: item.severity,
+                direct: item.isDirect,
+                range: item.range,
+                fixAvailable: item.fixAvailable
+              }));
+            }
+          '
+
       - name: Format changed source files
         run: |
           npx prettier --experimental-cli --write \
