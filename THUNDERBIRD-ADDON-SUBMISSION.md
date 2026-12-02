@@ -1,44 +1,27 @@
 # Thunderbird Add-on Submission Notes
 
-## Current submission blocker
+## Submission status and portal
 
-Do not submit this version to the Firefox AMO upload page:
-
-https://addons.mozilla.org/en-US/developers/upload/
-
-The correct Thunderbird add-on portal is:
+Submit Thunderbird add-ons through the official Thunderbird Add-ons (ATN) developer portal, not Firefox AMO:
 
 https://addons.thunderbird.net/en-US/developers/
 
-However, the current Thunderbird add-on validator explicitly rejects new submissions containing custom Experiment APIs, except unmodified copies of the latest published drafts from:
+For an internal/private company add-on, choose self-distribution ("On your own") rather than public listing. The ATN review policy states that private add-ons may be uploaded for self-distribution. This does not guarantee approval or signing.
 
-https://github.com/thunderbird/webext-experiments
+This fork declares seven custom Experiment APIs in `addon/manifest.json` (`conversations`, `convCalendar`, `convCompose`, `convContacts`, `convGloda`, `convMsgWindow`, and `convOpenPgp`). Their presence can trigger manual review. They must not be removed as a superficial workaround because existing Conversations functionality depends on them. Reviewers may reject an Experiment if equivalent functionality is available through a built-in WebExtension API; this is a review question, not a blanket claim that every Experiment is automatically rejected.
 
-This fork currently declares seven custom Experiment APIs in `addon/manifest.json`:
+Provide a human-readable source archive and reproducible build instructions with the submission. Do not claim that the XPI is signed or approved until ATN returns the signed package.
 
-- `conversations`
-- `convCalendar`
-- `convCompose`
-- `convContacts`
-- `convGloda`
-- `convMsgWindow`
-- `convOpenPgp`
+Policy references:
 
-These are not interchangeable with the published draft APIs. Do not remove them as a superficial workaround: existing Conversations functionality depends on them.
-
-Before attempting an ATN upload, obtain confirmation from the Thunderbird Add-ons team about whether an exception or privileged signing route is available for this existing fork. The public review policy says internal/private add-ons should not be publicly listed; it does not establish that a self-service signing route is available for this privileged add-on.
-
-Policy and validator references:
-
-- https://github.com/thunderbird/webext-linter/blob/main/assets/registry.yaml
 - https://github.com/thunderbird/atn-review-policy
-- https://thunderbird.topicbox.com/groups/addons/T6ff545fb6d479da5/temporary-pause-on-new-experiment-api-add-on-reviews
+- https://thunderbird.github.io/webext-docs/
 
 ## Manifest and identity
 
 - Add-on name (English): STIHVAC Conversations for Thunderbird
-- Current add-on ID: `gconversation@xulforum.org` (inherited from the upstream Thunderbird Conversations add-on).
-- This ID must not be used for an independently distributed STIHVAC fork unless the upstream listing owner authorizes it. A private fork needs a unique ID on a domain controlled by STIHVAC. Changing the ID makes it a separate add-on; it will not update an existing upstream installation in place.
+- Current add-on ID: `stihvac-conversations@corp.stihvac.com` (unique STIHVAC identity).
+- This is a separate add-on identity from upstream Conversations. Existing upstream installations will not update in place; deployment must handle migration and avoid leaving both add-ons enabled.
 - Manifest uses `browser_specific_settings.gecko`.
 - Version: `4.3.22`
 - Supported Thunderbird range: `153.0a1` through `162.0a1`.
