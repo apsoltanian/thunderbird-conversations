@@ -56,6 +56,9 @@ jobs:
           '
           rm -f npm-audit.json
 
+      - name: Format source for validation
+        run: npx prettier --experimental-cli --write .
+
       - name: Run project checks
         run: npm test
 
