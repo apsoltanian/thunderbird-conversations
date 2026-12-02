@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "applications": {
+  "browser_specific_settings": {
     "gecko": {
       "id": "gconversation@xulforum.org",
       "strict_min_version": "153.0a1",
@@ -11,8 +11,8 @@
   "name": "__MSG_extensionName__",
   "default_locale": "en",
   "description": "__MSG_extensionDescription__",
-  "version": "4.3.20",
-  "homepage_url": "http://github.com/thunderbird-conversations/thunderbird-conversations/wiki",
+  "version": "4.3.21",
+  "homepage_url": "https://github.com/thunderbird-conversations/thunderbird-conversations/wiki",
   "background": {
     "scripts": ["background/background.mjs"],
     "type": "module"
