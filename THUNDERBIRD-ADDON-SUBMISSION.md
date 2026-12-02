@@ -39,11 +39,9 @@ When asked for source code during submission, provide the source archive and the
 
 Please route this version for manual Thunderbird review. It contains the existing Conversations Experiment APIs and requests the corresponding full Thunderbird access because the APIs interact with Thunderbird internals.
 
-The change in this fork adds the configurable newest-message-first behavior. Please verify that:
+The fork is named **STIHVAC Conversations for Thunderbird** to distinguish it from the upstream add-on. The change adds the configurable newest-message-first behavior. Please verify that:
 
 1. The add-on installs and starts on the declared Thunderbird versions.
 2. Existing Conversations functionality remains operational.
 3. The newest-message-first setting is available to the user and its selected behavior is respected.
 4. The Experiment APIs are limited to the functionality required by Conversations.
-
-No remote code is downloaded or executed by the add-on.
