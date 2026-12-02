@@ -37,7 +37,8 @@ Policy and validator references:
 ## Manifest and identity
 
 - Add-on name (English): STIHVAC Conversations for Thunderbird
-- Add-on ID: `gconversation@xulforum.org`
+- Current add-on ID: `gconversation@xulforum.org` (inherited from the upstream Thunderbird Conversations add-on).
+- This ID must not be used for an independently distributed STIHVAC fork unless the upstream listing owner authorizes it. A private fork needs a unique ID on a domain controlled by STIHVAC. Changing the ID makes it a separate add-on; it will not update an existing upstream installation in place.
 - Manifest uses `browser_specific_settings.gecko`.
 - Version: `4.3.22`
 - Supported Thunderbird range: `153.0a1` through `162.0a1`.
