@@ -57,10 +57,21 @@ jobs:
       - name: Build production XPI
         run: npm run prod
 
+      - name: Prepare human-readable source archive
+        run: git archive --format=zip --output=conversations-source.zip HEAD
+
       - name: Upload XPI
         uses: actions/upload-artifact@v4
         with:
           name: conversations-newest-first-xpi
           path: conversations.xpi
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload source archive for Thunderbird review
+        uses: actions/upload-artifact@v4
+        with:
+          name: conversations-source-code
+          path: conversations-source.zip
           if-no-files-found: error
           retention-days: 14
