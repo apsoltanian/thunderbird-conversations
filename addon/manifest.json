@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "browser_specific_settings": {
     "gecko": {
-      "id": "gconversation@xulforum.org",
+      "id": "stihvac-conversations@corp.stihvac.com",
       "strict_min_version": "153.0a1",
       "strict_max_version": "162.0a1"
     }
@@ -14,7 +14,9 @@
   "version": "4.3.22",
   "homepage_url": "https://github.com/thunderbird-conversations/thunderbird-conversations/wiki",
   "background": {
-    "scripts": ["background/background.mjs"],
+    "scripts": [
+      "background/background.mjs"
+    ],
     "type": "module"
   },
   "icons": {
@@ -41,57 +43,101 @@
     "conversations": {
       "schema": "experiment-api/apis/schema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["conversations"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "conversations"
+          ]
+        ],
         "script": "experiment-api/apis/api.js",
-        "events": ["startup"]
+        "events": [
+          "startup"
+        ]
       }
     },
     "convCalendar": {
       "schema": "experiment-api/apis/calendarSchema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["convCalendar"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "convCalendar"
+          ]
+        ],
         "script": "experiment-api/apis/calendarApi.js"
       }
     },
     "convCompose": {
       "schema": "experiment-api/apis/composeSchema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["convCompose"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "convCompose"
+          ]
+        ],
         "script": "experiment-api/apis/composeApi.js"
       }
     },
     "convContacts": {
       "schema": "experiment-api/apis/contactsSchema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["convContacts"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "convContacts"
+          ]
+        ],
         "script": "experiment-api/apis/contactsApi.js"
       }
     },
     "convGloda": {
       "schema": "experiment-api/apis/glodaSchema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["convGloda"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "convGloda"
+          ]
+        ],
         "script": "experiment-api/apis/glodaApi.js"
       }
     },
     "convMsgWindow": {
       "schema": "experiment-api/apis/msgWindowSchema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["convMsgWindow"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "convMsgWindow"
+          ]
+        ],
         "script": "experiment-api/apis/msgWindowApi.js"
       }
     },
     "convOpenPgp": {
       "schema": "experiment-api/apis/openPgpSchema.json",
       "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["convOpenPgp"]],
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "convOpenPgp"
+          ]
+        ],
         "script": "experiment-api/apis/openPgpApi.js"
       }
     }
