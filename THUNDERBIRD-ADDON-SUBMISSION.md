@@ -1,47 +1,63 @@
 # Thunderbird Add-on Submission Notes
 
-## Submission destination and distribution choice
+## Current submission blocker
 
-Submit this Thunderbird extension through the Thunderbird Add-ons developer hub:
+Do not submit this version to the Firefox AMO upload page:
+
+https://addons.mozilla.org/en-US/developers/upload/
+
+The correct Thunderbird add-on portal is:
 
 https://addons.thunderbird.net/en-US/developers/
 
-This is not the Firefox AMO upload page at addons.mozilla.org.
+However, the current Thunderbird add-on validator explicitly rejects new submissions containing custom Experiment APIs, except unmodified copies of the latest published drafts from:
 
-Because this fork is intended for private/internal distribution, choose **On your own** (self-distribution) if that option is presented. Do not request public listing on ATN for an extension intended only for internal use. The Thunderbird review policy says internal/private add-ons may not be listed publicly and may instead be uploaded for self-distribution.
+https://github.com/thunderbird/webext-experiments
 
-The add-on still needs the Thunderbird signing/review path. Do not use the Firefox AMO signing endpoint or `web-ext sign` for this XPI.
+This fork currently declares seven custom Experiment APIs in `addon/manifest.json`:
 
-## Why this add-on needs Thunderbird review
+- `conversations`
+- `convCalendar`
+- `convCompose`
+- `convContacts`
+- `convGloda`
+- `convMsgWindow`
+- `convOpenPgp`
 
-The Conversations extension uses seven Thunderbird Experiment APIs declared under `experiment_apis` in `addon/manifest.json`. These APIs are used by existing product functionality to access Thunderbird internals that are not exposed through standard MailExtension APIs.
+These are not interchangeable with the published draft APIs. Do not remove them as a superficial workaround: existing Conversations functionality depends on them.
 
-Do not remove `experiment_apis` or its implementation files as a signing workaround. That would break existing Conversations functionality. Thunderbird's review policy requires manual review for add-ons containing Experiments.
+Before attempting an ATN upload, obtain confirmation from the Thunderbird Add-ons team about whether an exception or privileged signing route is available for this existing fork. The public review policy says internal/private add-ons should not be publicly listed; it does not establish that a self-service signing route is available for this privileged add-on.
 
-The manifest uses `browser_specific_settings.gecko` for the add-on ID and Thunderbird compatibility range, as required by current Thunderbird add-on documentation.
+Policy and validator references:
+
+- https://github.com/thunderbird/webext-linter/blob/main/assets/registry.yaml
+- https://github.com/thunderbird/atn-review-policy
+- https://thunderbird.topicbox.com/groups/addons/T6ff545fb6d479da5/temporary-pause-on-new-experiment-api-add-on-reviews
+
+## Manifest and identity
+
+- Add-on name (English): STIHVAC Conversations for Thunderbird
+- Add-on ID: `gconversation@xulforum.org`
+- Manifest uses `browser_specific_settings.gecko`.
+- Version: `4.3.22`
+- Supported Thunderbird range: `153.0a1` through `162.0a1`.
 
 ## Build reproduction
 
 - Node.js: 26.13.x
-- Install dependencies: `npm ci --force`
+- Install dependencies: `npm ci`
 - Run checks: `npm test`
 - Build the production XPI: `npm run prod`
 - Expected output: `conversations.xpi`
 
-The GitHub Actions workflow runs the same checks and build, and publishes:
-
+The GitHub Actions workflow runs the same checks and build, refreshes the dependency lockfile using compatible security fixes, and publishes:
 - `conversations-newest-first-xpi`: the production XPI
 - `conversations-source-code`: a ZIP archive of the tracked human-readable source
 
-When asked for source code during submission, provide the source archive and these reproduction instructions. Do not submit only the built XPI if the submission form requests the source archive.
+The most recent successful build run is linked from the repository's Actions page. The CI XPI is unsigned and must not be deployed as a signed release.
 
 ## Reviewer notes
 
-Please route this version for manual Thunderbird review. It contains the existing Conversations Experiment APIs and requests the corresponding full Thunderbird access because the APIs interact with Thunderbird internals.
+The fork is named **STIHVAC Conversations for Thunderbird** to distinguish it from the upstream add-on. The change adds configurable newest-message-first ordering.
 
-The fork is named **STIHVAC Conversations for Thunderbird** to distinguish it from the upstream add-on. The change adds the configurable newest-message-first behavior. Please verify that:
-
-1. The add-on installs and starts on the declared Thunderbird versions.
-2. Existing Conversations functionality remains operational.
-3. The newest-message-first setting is available to the user and its selected behavior is respected.
-4. The Experiment APIs are limited to the functionality required by Conversations.
+The add-on retains the upstream Conversations Experiment APIs because existing functionality depends on them. Any future review request must explicitly address the current Thunderbird policy restriction on new Experiment API submissions.
