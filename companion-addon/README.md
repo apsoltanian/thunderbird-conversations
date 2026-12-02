@@ -3,7 +3,7 @@
 A separate Thunderbird add-on that adds one persistent option for the Conversations add-on:
 
 - **Show newest message first** — reverses the visual order of the message list.
-- Disabled by default.
+- Disabled by default. On a fresh installation, the settings page opens automatically so the user can choose whether to enable it.
 - Does not edit message data, message bodies, quotes, or attachments.
 
 ## Compatibility
